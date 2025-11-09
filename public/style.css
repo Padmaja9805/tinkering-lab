@@ -1,0 +1,170 @@
+:root {
+  --accent-primary: #259A98;
+  --accent-secondary: #1F7F7D;
+  --text-light: #f8fafc;
+  --text-dark: #1e293b;
+  --card-radius: 18px;
+  --shadow-light: 0 6px 18px rgba(0, 0, 0, 0.1);
+
+  /* Light theme */
+  --bg-start: #e0f7fa;
+  --bg-end: #e6f0ff;
+  --card-bg: #ffffff;
+  --toggle-bg: #ffffff;
+  --toggle-color: #259A98;
+}
+
+.dark {
+  /* Dark theme */
+  --bg-start: #0f172a;
+  --bg-end: #1e293b;
+  --card-bg: #1e293b;
+  --toggle-bg: #334155;
+  --toggle-color: #facc15;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  transition: all 0.4s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.dark body { color: var(--text-light); }
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  padding: 16px;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== THEME TOGGLE ===== */
+#theme-toggle {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  background: var(--toggle-bg);
+  color: var(--toggle-color);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+#theme-toggle:hover { transform: rotate(25deg) scale(1.1); }
+
+/* ===== MAIN ===== */
+main {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-light);
+  padding: 1.8rem;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 5px solid var(--accent-primary);
+  backdrop-filter: blur(6px);
+}
+.card:hover { transform: translateY(-6px); }
+
+/* ===== TITLES ===== */
+.card h2 {
+  color: var(--accent-primary);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* ===== GAUGE ===== */
+#gauge-container {
+  width: 100%;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#avgNoise {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.05);
+  font-weight: 600;
+}
+.dark #avgNoise {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}
+
+/* ===== CHART ===== */
+#noiseChart {
+  width: 100% !important;
+  height: 270px !important;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  padding: 10px;
+  border: 2px solid var(--accent-primary);
+}
+.dark #noiseChart {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+/* ===== BUTTON ===== */
+#exportBtn {
+  background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#exportBtn:hover {
+  transform: translateY(-3px);
+  background: var(--accent-secondary);
+}
+
+/* ===== FOOTER ALERT ===== */
+#global-alert {
+  text-align: center;
+  padding: 1rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+  background-color: rgba(37, 154, 152, 0.1);
+  border-top: 1px solid rgba(37, 154, 152, 0.15);
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  header { font-size: 1.4rem; }
+  main { padding: 1rem; }
+  .card { padding: 1.2rem; }
+}
