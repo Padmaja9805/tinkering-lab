@@ -1,0 +1,20 @@
+#include <Arduino.h>
+
+// ====== Pin Configuration ======
+const int micPin = 34;  // Analog pin connected to the microphone module
+
+// ====== Setup ======
+void setup() {
+  Serial.begin(115200);   // Must match the baud rate in Node.js (115200)
+  delay(1000);
+  Serial.println("ESP32 Noise Monitoring Started...");
+}
+
+// ====== Loop ======
+void loop() {
+  int noiseValue = analogRead(micPin);             // Read raw analog value (0–4095)
+  int dB = map(noiseValue, 0, 4095, 0, 100);       // Convert to 0–100 scale (approximate dB)
+
+  Serial.println(dB);  // Send only the number (no text) to Node.js
+  delay(1000);         // Send data every second
+}
